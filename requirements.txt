@@ -1,0 +1,4 @@
+# Loading and validating the public checkpoints
+numpy>=1.26
+# Only for scripts/numerical_checks.py
+scipy>=1.11

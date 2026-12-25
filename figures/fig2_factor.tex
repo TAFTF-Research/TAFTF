@@ -1,0 +1,29 @@
+% Borders (left bottom right top) are set from the measured paint: at least 1 bp stays clear on every side.
+\documentclass[10pt,border={-2.4pt -2.1pt -2.4pt -1.9pt}]{standalone}\input{figstyle}
+% Color is the network, marker shape the method. The data file stores each fold at category +/- small offsets; the style spread widens
+% these offsets for display (4.8 pt between folds) and changes neither the fold order nor any y value.
+\pgfplotsset{/pgfplots/table/spread/.style={x expr={round(\thisrow{x})+3.6*(\thisrow{x}-round(\thisrow{x}))}}}
+\begin{document}\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=23pt},scale only axis,height=84pt]
+\nextgroupplot[width=106pt,ymode=log,ymin=1e-14,ymax=60,xmin=.5,xmax=4.5,xtick={1,2,3,4},xmajorgrids=false,
+  xticklabels={Yelp,CDs,Net6a,Net7a},ytick={1e-12,1e-8,1e-4,1},title={(a) RMS of the factor term},clip mode=individual]
+\foreach \a/\b/\c in {0.6/1.4/cYelp,1.6/2.4/cCDs,2.6/3.4/cNsix!85!black,3.6/4.4/cNsev}{\edef\one{
+ \noexpand\addplot[only marks,\c,mark=x,mark size=1.7pt,line width=.8pt,restrict x to domain=\a:\b] table[spread,y=flft]{data/factor_rms.dat};
+ \noexpand\addplot[only marks,\c,mark=triangle*,mark size=1.75pt,line width=.2pt,restrict x to domain=\a:\b] table[spread,y=noanchor]{data/factor_rms.dat};
+ \noexpand\addplot[only marks,\c,mark=*,mark size=1.45pt,line width=.2pt,restrict x to domain=\a:\b] table[spread,y=ours]{data/factor_rms.dat};}\one}
+\node[inner sep=1pt] at (axis cs:1.5,1.6) {ours};
+\node[inner sep=1pt] at (axis cs:2.5,2e-6) {ours without anchor};
+\node[inner sep=1pt] at (axis cs:2.5,2e-10) {FLFT$^\dagger$};
+\nextgroupplot[width=93pt,xmode=log,log ticks with fixed point,xmin=.85,xmax=90,ymin=-2.1,ymax=.75,
+  xtick={1,5,10,20,40,75},xticklabels={1,5,10,20,40,75},ytick={-2,-1.5,-1,-.5,0},yticklabel style={/pgf/number format/fixed},
+  extra y ticks={0},extra y tick labels={},extra y tick style={grid style={ink,line width=.5pt}},
+  xlabel={Rank $R$},title={(b) RMSE vs.\ $R=1$ (\%)}]
+\addplot[yelp] table[x=R,y=yelp]{data/rank.dat};\addplot[cds] table[x=R,y=cds]{data/rank.dat};
+\addplot[nsix] table[x=R,y=net6a]{data/rank.dat};\addplot[nsev] table[x=R,y=net7a]{data/rank.dat};
+\addplot[yelp,mark=none] coordinates {(1.25,.46) (2.35,.46)};\addplot[yelp,only marks] coordinates {(1.71,.46)};
+\node[anchor=west,inner sep=0pt] at (axis cs:2.6,.46) {Yelp};
+\addplot[cds,mark=none] coordinates {(10,.46) (18.8,.46)};\addplot[cds,only marks] coordinates {(13.7,.46)};
+\node[anchor=west,inner sep=0pt] at (axis cs:21,.46) {CDs};
+\node[inner sep=1pt] at (axis cs:33,-.6) {Network7a};
+\node[inner sep=1pt] at (axis cs:4.6,-1.6) {Network6a};
+\end{groupplot}\end{tikzpicture}\end{document}

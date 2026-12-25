@@ -1,0 +1,157 @@
+\documentclass[10pt,border=1pt]{standalone}\input{figstyle}
+% Architecture of AnchorShield-FT. One link (i,j,k) is traced by black outlines through every object it touches.
+% Conventions: a layer of the tensor is one client; a target row or packet is 1+R scalars [bias | factor]; a slot row or packet is 1+3R scalars [bias | three factors].
+% One factor of R coordinates has the same width in every packet and every store, so lengths can be compared.
+% The example is consistent throughout: 5 real links and 5 decoys in 5 slots give 10 entry rows and 5 slot rows.
+% Fills differ in lightness as well as hue, so that they stay distinct in grayscale: local dark, uploaded medium, shared light.
+\colorlet{cLocal}{cCDs!72}\colorlet{cShared}{cNsix!34}\colorlet{cSent}{black!20}
+\tikzset{x=1pt,y=1pt,font=\fs,
+  panel/.style={draw=rule,line width=.7pt,rounded corners=3pt},
+  flow/.style={-{Stealth[length=4.5pt,width=4pt]},line width=.9pt,ink},
+  edge/.style={ink!80,line width=.5pt,dash pattern=on 2pt off 1.4pt},
+  dimen/.style={{Stealth[length=3pt,width=2.6pt]}-{Stealth[length=3pt,width=2.6pt]},line width=.45pt,ink},
+  num/.style={circle,fill=ink,text=white,inner sep=0pt,minimum size=10pt,font=\fontsize{8}{8}\selectfont\bfseries},
+  lab/.style={inner sep=1pt},hd/.style={anchor=north west,font=\fstit\bfseries,inner sep=1pt},
+  thin edge/.style={draw=ink!65,line width=.35pt},trace/.style={draw=ink,line width=1.3pt},
+  real/.style={fill=cYelp},decoy/.style={pattern={Lines[angle=45,distance=2pt,line width=.7pt]},pattern color=cNsev}}
+% Oblique projection of a |J| x |K| layer with 10 columns and 5 rows: #1 column width, #2 #3 shift per row.
+\newcommand{\layer}[4]{\path[#4] (0,0) -- (10*#1,0) -- ++(5*#2,5*#3) -- ++(-10*#1,0) -- cycle;}
+\newcommand{\cell}[6]{\path[#6] (#4*#1+#5*#2,#5*#3) -- ++(#1,0) -- ++(#2,#3) -- ++(-#1,0) -- cycle;} % column #4, row #5
+% A solid block of the tensor: #1 layers (clients), then links on the front face (slot 1), the side face (last target), the top face.
+% Layer thickness 4.5; the three faces differ in lightness. Links are placed so that no edge cell appears on one face only.
+\newcommand{\block}[4]{%
+ \fill[black!5] (0,0) rectangle (56,#1*4.5);
+ \fill[black!17] (56,0) -- ++(17,18) -- ++(0,#1*4.5) -- ++(-17,-18) -- cycle;
+ \foreach \c/\l in {#2} \fill[black!62] (\c*5.6,\l*4.5) rectangle ++(5.6,4.5);
+ \foreach \r/\l in {#3} \fill[black!70] (56+\r*3.4,\l*4.5+\r*3.6) -- ++(3.4,3.6) -- ++(0,4.5) -- ++(-3.4,-3.6) -- cycle;
+ \foreach \l in {1,...,#1} \draw[rule!75,line width=.3pt] (0,\l*4.5) -- ++(56,0) -- ++(17,18);
+ \foreach \c in {1,...,9} \draw[rule!45,line width=.25pt] (\c*5.6,0) -- ++(0,#1*4.5);
+ \foreach \r in {1,...,4} \draw[rule!45,line width=.25pt] (56+\r*3.4,\r*3.6) -- ++(0,#1*4.5);
+ \begin{scope}[shift={(0,#1*4.5)}]\layer{5.6}{3.4}{3.6}{fill=white}
+  \foreach \c/\r in {#4} {\cell{5.6}{3.4}{3.6}{\c}{\r}{fill=black!55}}
+  \foreach \c in {1,...,9} \draw[rule!45,line width=.25pt] (\c*5.6,0) -- ++(17,18);
+  \foreach \r in {1,...,4} \draw[rule!45,line width=.25pt] (\r*3.4,\r*3.6) -- ++(56,0);
+  \layer{5.6}{3.4}{3.6}{draw=ink!80,line width=.6pt}\end{scope}
+ \draw[ink!80,line width=.6pt] (0,#1*4.5) -- (0,0) -- (56,0) -- (56,#1*4.5) (56,0) -- ++(17,18) -- ++(0,#1*4.5);}
+% Rows of a store or an upload: #1 rows, #2 row height, #3 fill, #4 number of factor blocks, #5 block width
+\newcommand{\rows}[5]{\foreach \g in {1,...,#1} {\filldraw[fill=#3,thin edge] (0,\g*#2-#2) rectangle ++(4,#2);
+  \foreach \q in {1,...,#4} \filldraw[fill=#3,thin edge] (5.5+\q*#5-#5,\g*#2-#2) rectangle ++(#5,#2);}}
+\begin{document}
+\begin{tikzpicture}[ink]
+% ---------------------------------------------------------------- the link tensor
+\node[hd] at (0,236) {Link tensor $x_{ijk}$};
+\node[lab,anchor=north west,align=left] at (0,223) {$|I|\times|J|\times|K|$, sparse;\\one layer per client};
+\begin{scope}[shift={(13,24)}]
+ % clients i+1..|I| below the cut, clients 1..i-1 above it, layer i drawn out between them with an air gap of 11.75 on both sides
+ \block{15}{2/1,7/3,0/5,4/8,8/10,1/12,6/13}{1/2,3/7,2/11}{2/3,6/1,7/3}
+ \begin{scope}[shift={(0,131.5)}]\block{6}{5/1,1/3,7/4}{2/2,1/4}{1/2,4/3,7/1}\end{scope}
+ % registration guides: the two outer edges of the volume, only where they pass through white space
+ \draw[edge] (0,67.5) -- (0,131.5) (73,85.5) -- (73,97.25) (73,119.75) -- (73,149.5);
+ \begin{scope}[shift={(17.2,101.75)}]
+  \path[fill=cCDs!70,draw=cYelp,line width=.8pt] (0,-4.5) -- (56,-4.5) -- (73,13.5) -- (73,18) -- (56,0) -- (0,0) -- cycle;\draw[cYelp,line width=.8pt] (56,0) -- (56,-4.5);
+  \layer{5.6}{3.4}{3.6}{fill=cCDs!14}
+  \foreach \c in {1,...,9} \draw[cCDs!60,line width=.25pt] (\c*5.6,0) -- ++(17,18);
+  \foreach \r in {1,...,4} \draw[cCDs!60,line width=.25pt] (\r*3.4,\r*3.6) -- ++(56,0);
+  \foreach \c/\r in {1/4,3/3,3/1,6/2,8/4}{\cell{5.6}{3.4}{3.6}{\c}{\r}{real}}
+  \layer{5.6}{3.4}{3.6}{draw=cYelp,line width=1.1pt}\cell{5.6}{3.4}{3.6}{3}{3}{trace}
+  % zoom anchors: lower front corner and upper rear corner on the right, so that no ray crosses a face of the layer
+  \coordinate (La) at (56,-4.5);\coordinate (Lb) at (73,18);\end{scope}
+ \node[lab,anchor=east] at (-1,156) {$1$};\node[lab,anchor=east,font=\fs\bfseries] at (14,103) {$i$};\node[lab,anchor=east] at (-1,3) {$|I|$};
+ \draw[dimen] (0,-4) -- (56,-4);\node[lab,anchor=north west] at (3,-6) {$|J|$ targets};
+ \draw[dimen] (60,-1) -- (77,17);\node[lab,anchor=north east] at (88,-6) {$|K|$ slots};
+\end{scope}
+% ---------------------------------------------------------------- client panel
+\draw[panel,fill=cCDs!7] (106,0) rectangle (371,236);
+\node[hd] at (110,234) {Client $i$ keeps $x_{ijk}$, $\mathbf u_i$, $a_i$, and the real/decoy labels};
+% 1 support
+\node[num] at (117,211) {1}; \node[anchor=west] at (123,211) {Fixed support $\mathcal C_i=\Lambda_i\cup\Lambda_i^{\mathrm{dec}}$};
+\begin{scope}[shift={(116,146)}]
+ \layer{9.8}{6}{7.2}{fill=white}
+ \path[fill=cNsix!32] (3*9.8,0) -- ++(9.8,0) -- ++(30,36) -- ++(-9.8,0) -- cycle;
+ \path[fill=cNsix!32] (3*6,3*7.2) -- ++(98,0) -- ++(6,7.2) -- ++(-98,0) -- cycle;
+ \foreach \c/\r in {1/4,3/3,3/1,6/2,8/4}{\cell{9.8}{6}{7.2}{\c}{\r}{real}}
+ \foreach \c/\r in {0/2,4/0,5/4,7/1,9/3}{\cell{9.8}{6}{7.2}{\c}{\r}{decoy}}
+ \foreach \g in {1,...,9} \draw[rule,line width=.35pt] (\g*9.8,0) -- ++(30,36);
+ \foreach \g in {1,...,4} \draw[rule,line width=.35pt] (\g*6,\g*7.2) -- ++(98,0);
+ \layer{9.8}{6}{7.2}{draw=ink,line width=.7pt}\cell{9.8}{6}{7.2}{3}{3}{trace}
+ \coordinate (Sa) at (0,0);\coordinate (Sb) at (30,36);
+ \node[lab,anchor=north] at (34.3,-1) {$j$};\node[lab,anchor=west] at (121,24.5) {$k$};
+ \node[lab,anchor=north west] at (43,-1) {targets, by degree};
+ \fill[real] (32,42) rectangle ++(7,7); \node[anchor=west,inner sep=2pt] at (39,45.5) {real link};
+ \draw[ink,line width=.3pt,decoy] (84,42) rectangle ++(7,7); \node[anchor=west,inner sep=2pt] at (91,45.5) {decoy};
+\end{scope}
+\draw[edge,cYelp] (La) -- (Sa) (Lb) -- (Sb);
+% 2 the rows that meet in one prediction
+\node[num] at (117,119) {2}; \node[anchor=west] at (123,119) {Fit $\mathbf u_i,a_i$ to real links; predict};
+\begin{scope}[shift={(134,28)}]
+ \foreach \y/\l/\f in {66/$\mathbf p_k$/cShared,49.5/$\mathbf u_i$/cLocal,33/$\mathbf 1{+}\boldsymbol\tau_k$/cShared,16.5/$\mathbf s_j$/cShared,0/$\mathbf q_k$/cShared}{%
+  \begin{scope}[shift={(0,\y)}]\foreach \g in {0,...,5} \filldraw[fill=\f,thin edge] (14+\g*8,0) rectangle ++(8,11);
+   \node[lab,anchor=east] at (-1,5) {\l};\end{scope}}
+ \foreach \y/\l/\f in {49.5/a_i/cLocal,33/c_k/cShared,16.5/b_j/cShared} {\filldraw[fill=\f,thin edge] (0,\y) rectangle ++(12,11);\node[inner sep=0pt] at (6,\y+5.2) {$\l$};}
+ \draw[line width=.7pt] (65,77) -- (68,77) -- (68,56) -- (65,56); \node[lab,anchor=west,align=left] at (70,67) {pairwise\\$\langle\mathbf u_i,\mathbf p_k\rangle$};
+ \draw[line width=.7pt] (65,53.5) -- (68,53.5) -- (68,23.5) -- (65,23.5); \node[lab,anchor=west,align=left] at (70,38.5) {anchored\\$\langle\mathbf u_i\!\odot\!\mathbf s_j,$\\$\ \mathbf 1{+}\boldsymbol\tau_k\rangle$};
+ \draw[line width=.7pt] (65,21) -- (68,21) -- (68,0) -- (65,0); \node[lab,anchor=west,align=left] at (70,10) {pairwise\\$\langle\mathbf s_j,\mathbf q_k\rangle$};
+ \draw[dimen] (14,-4) -- node[below,inner sep=1.5pt] {rank $R$} (62,-4);
+\end{scope}
+% 3 residuals
+\node[num] at (268,119) {3}; \node[anchor=west] at (274,119) {Residual $e$ on all of $\mathcal C_i$};
+\begin{scope}[shift={(268,95)}]
+ \draw[rule,line width=.5pt] (0,0) -- (96,0);
+ \draw[cYelp,line width=1.1pt] plot[smooth] coordinates {(0,-4)(7,5)(14,-2)(21,7)(27,2)(34,9)(41,1)(48,6)(55,-5)(62,4)(69,8)(75,-1)(82,6)(89,2)(96,7)};
+ \node[text=cYelp,lab,anchor=north] at (48,-6) {real: $\psi(\hat x_{ijk}-x_{ijk})$};
+\end{scope}
+\begin{scope}[shift={(268,61)}]
+ \draw[rule,line width=.5pt] (0,0) -- (96,0);
+ \draw[cNsev,line width=1.1pt,dash pattern=on 4pt off 1.3pt] plot[domain=0:96,samples=50] (\x,{9*cos(360/96*\x+40)});
+ \draw[dimen] (0,-13) -- (96,-13); \node[lab,anchor=north,text=cNsev] at (47,-15) {decoy: sums to 0 over $P$};
+\end{scope}
+% 4 uploads
+\node[num] at (268,211) {4}; \node[anchor=west] at (274,211) {Clipped, noisy packets};
+\draw[rule,line width=.6pt,rounded corners=2pt] (262,130) rectangle (367,203);
+\begin{scope}[shift={(273,176)}]\rows{5}{3.3}{cSent}{3}{16}\draw[trace] (0,9.9) rectangle (53.5,13.2);
+ \foreach \x/\l in {1.5/$g_c$,13.5/$\mathbf g_\tau$,29.5/$\mathbf g_p$,45.5/$\mathbf g_q$} \node[lab,anchor=base] at (\x,19.5) {\l};
+ \node[lab,anchor=east] at (-1,11.5) {$k$};\node[lab,anchor=west,align=left] at (55,13) {$3R{+}1$ per\\active slot};\end{scope}
+\begin{scope}[shift={(287,133)}]\rows{10}{3.1}{cSent}{1}{16}\draw[trace] (0,18.6) rectangle (21.5,21.7);
+ \foreach \x/\l in {1.5/$g_b$,13.5/$\mathbf g_s$} \node[lab,anchor=base] at (\x,33.8) {\l};
+ \node[lab,anchor=east] at (-1,20.2) {$j,k$};\node[lab,anchor=west,align=left] at (24,15) {$R{+}1$ per entry\\$(j,k)$ of $\mathcal C_i$};\end{scope}
+% ---------------------------------------------------------------- boundary
+\draw[ink,line width=.8pt,dash pattern=on 3pt off 2pt] (379,16) -- (379,56) (379,124) -- (379,236);
+\node[rotate=90,inner sep=2pt] at (379,90) {trust boundary};
+% ---------------------------------------------------------------- server
+\draw[panel,fill=cNsix!8] (387,0) rectangle (514,236);
+\node[hd] at (391,234) {Server};
+\node[num] at (398,211) {5}; \node[anchor=west] at (404,211) {Score active clients};
+\begin{scope}[shift={(402,148)}]
+ \foreach \y in {40,32,13} \draw[rule,line width=.5pt] (0,\y) -- (96,\y);
+ \foreach \x/\y in {8/40,14/40,19/40,24/40,30/40,37/40,6/32,12/32,17/32,23/32,28/32,40/32,10/13,15/13,21/13,25/13,31/13,36/13} \fill[black!55] (\x,\y) circle (1.7);
+ \foreach \x/\y in {78/40,88/32,82/13} \draw[ink,line width=1.2pt] (\x-2.4,\y-2.4) -- ++(4.8,4.8) (\x-2.4,\y+2.4) -- ++(4.8,-4.8);
+ \draw[ink,line width=.6pt,dash pattern=on 2pt off 1.5pt] (57,11) -- (57,45);
+ \node[lab,anchor=north] at (28,29) {slot distances};\node[lab,anchor=north] at (34,10.5) {target-packet norm};
+\end{scope}
+% 6 the gate: both packet types and the weights enter, both stores leave
+\node[draw=ink!75,line width=.6pt,fill=white,rounded corners=2pt,align=left,anchor=north west,inner sep=3pt,minimum width=121pt] (gate) at (390,134) {\hspace{12pt}Weights gate both: drop\\$w_i<0.05$; cap; average or\\trim; $\times(1{+}\rho)$; ridge step};
+\node[num] at (398,126) {6};
+\draw[rule,line width=.6pt,rounded corners=2pt] (390,41) rectangle (511,87);
+\begin{scope}[shift={(400,48)}]\rows{10}{3.6}{cShared}{1}{16}\draw[trace] (0,21.6) rectangle (21.5,25.2);
+ \node[lab,anchor=east] at (-1,23.4) {$j$};\node[lab,anchor=west,align=left] at (23,7) {$b_j\,\mathbf s_j$};\end{scope}
+\begin{scope}[shift={(450,66)}]\rows{5}{3.6}{cShared}{3}{16}\draw[trace] (0,10.8) rectangle (53.5,14.4);
+ \node[lab,anchor=east] at (-1,12.6) {$k$};\foreach \x/\l in {1.5/$c_k$,13.5/$\boldsymbol\tau_k$,29.5/$\mathbf p_k$,45.5/$\mathbf q_k$} \node[lab,anchor=base] at (\x,-7.5) {\l};\end{scope}
+\node[lab,anchor=base] at (478,45) {current rows};
+\node[num] at (398,21) {7}; \node[anchor=north west,align=left] at (404,28) {For release only: average\\$P$-round blocks, take best};
+% ---------------------------------------------------------------- flow
+\draw[flow] (129,143) -- (129,127);
+\draw[flow] (249,77) -- node[above,inner sep=1.5pt] {$\hat x_{ijk}$} (266,77);
+\draw[flow] (315,124.5) -- (315,130);
+% slot packets: over the score, down the right side; target packets: down the left side
+\draw[flow] (367,200) -- (508,200) -- (508,135);
+\fill[ink] (416,200) circle (1.6) (393,161) circle (1.6);
+\draw[flow] (416,200) -- (416,191.5);
+\draw[flow] (367,161) -- (393,161) -- (393,135);
+\draw[flow] (393,161) -- (401,161);
+\draw[flow] (478,151) -- node[right,inner sep=2pt] {$w_i$} (478,135);
+\draw[flow] (410,99) -- node[right,inner sep=2.5pt,pos=.42] {$|J|$ rows} (410,87);
+\draw[flow] (474,99) -- node[right,inner sep=2.5pt,pos=.42] {$|K|$ rows} (474,87);
+\draw[flow] (450,41) -- (450,29);
+\draw[flow] (390,60) -- (383,60) -- (383,7) -- node[fill=cCDs!7,inner sep=2pt,pos=.42] {next round: all current rows} (172,7) -- (172,14);
+\end{tikzpicture}
+\end{document}

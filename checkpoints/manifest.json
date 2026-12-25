@@ -1,0 +1,219 @@
+{
+  "format_version": 1,
+  "scope": "shared parameters only",
+  "origin": "CPU regeneration on registered training and validation splits",
+  "selection": "lowest validation RMSE under the registered early stopping rule",
+  "source_run": "main_anchorshield",
+  "parameters": [
+    "mu",
+    "S",
+    "b",
+    "tau",
+    "P",
+    "Q",
+    "c"
+  ],
+  "rank": 20,
+  "files": {
+    "cds_f0.npz": {
+      "dataset": "cds",
+      "fold": 0,
+      "seed": 42,
+      "best_round": 139,
+      "best_val_rmse": 0.844286,
+      "best_val_mae": 0.59573,
+      "bytes": 2944519,
+      "sha256": "9d770f9d1bfee0e0bc61ea0125266158c3c40c23bb976b4d6d62c0fb548b677a"
+    },
+    "cds_f1.npz": {
+      "dataset": "cds",
+      "fold": 1,
+      "seed": 43,
+      "best_round": 139,
+      "best_val_rmse": 0.844997,
+      "best_val_mae": 0.596459,
+      "bytes": 2944511,
+      "sha256": "1449f8f0bd1a85fa2b3e4865488f93f5696c3fd37bfefd9cac6faa2f763205c7"
+    },
+    "cds_f2.npz": {
+      "dataset": "cds",
+      "fold": 2,
+      "seed": 44,
+      "best_round": 139,
+      "best_val_rmse": 0.847174,
+      "best_val_mae": 0.596369,
+      "bytes": 2944550,
+      "sha256": "57a5bfab563eef03a5dc04548ee9502708df96837e3033dc2ef5fd0e9db7efbf"
+    },
+    "cds_f3.npz": {
+      "dataset": "cds",
+      "fold": 3,
+      "seed": 45,
+      "best_round": 139,
+      "best_val_rmse": 0.850861,
+      "best_val_mae": 0.598923,
+      "bytes": 2944615,
+      "sha256": "94503a37e73102b3c14ba38e615792310892911380f9b249fc6d2c323da72c21"
+    },
+    "cds_f4.npz": {
+      "dataset": "cds",
+      "fold": 4,
+      "seed": 46,
+      "best_round": 139,
+      "best_val_rmse": 0.853406,
+      "best_val_mae": 0.600049,
+      "bytes": 2944578,
+      "sha256": "c13b0ef7994481bd1a6a77a32eb2c487a3d4e8f039d368c862c41ba2c6148784"
+    },
+    "net6a_f0.npz": {
+      "dataset": "net6a",
+      "fold": 0,
+      "seed": 42,
+      "best_round": 139,
+      "best_val_rmse": 1.272821,
+      "best_val_mae": 0.644549,
+      "bytes": 2798648,
+      "sha256": "6aec16f378e28e6a717f85952da660162cace2231078a4a3463af4d79c17a3c3"
+    },
+    "net6a_f1.npz": {
+      "dataset": "net6a",
+      "fold": 1,
+      "seed": 43,
+      "best_round": 75,
+      "best_val_rmse": 1.310039,
+      "best_val_mae": 0.669137,
+      "bytes": 2798251,
+      "sha256": "291ae38bf8119409533e814ef88480ea10c2036831baacc92310370b74a81153"
+    },
+    "net6a_f2.npz": {
+      "dataset": "net6a",
+      "fold": 2,
+      "seed": 44,
+      "best_round": 107,
+      "best_val_rmse": 1.286274,
+      "best_val_mae": 0.651177,
+      "bytes": 2798132,
+      "sha256": "bdc8178154634ca7d29e21ab3d9ad814340508df4320d9312e3e6573e885cabe"
+    },
+    "net6a_f3.npz": {
+      "dataset": "net6a",
+      "fold": 3,
+      "seed": 45,
+      "best_round": 139,
+      "best_val_rmse": 1.290508,
+      "best_val_mae": 0.646681,
+      "bytes": 2798361,
+      "sha256": "fe7bf49ca97efbb51f3f10c59c8b3f9fdbb5b4c0c1dce2aefd602c60c7249664"
+    },
+    "net6a_f4.npz": {
+      "dataset": "net6a",
+      "fold": 4,
+      "seed": 46,
+      "best_round": 139,
+      "best_val_rmse": 1.289966,
+      "best_val_mae": 0.654291,
+      "bytes": 2798170,
+      "sha256": "e7e8882327e7fbee2bbda138e42976dd929a6e1ef2ac0092cc4e29d3e7fa5dba"
+    },
+    "net7a_f0.npz": {
+      "dataset": "net7a",
+      "fold": 0,
+      "seed": 42,
+      "best_round": 139,
+      "best_val_rmse": 2.299836,
+      "best_val_mae": 1.54359,
+      "bytes": 927803,
+      "sha256": "d1c05a84370a84f2376cdb0d4e88494f003f3dcb5b1d428192210bf7930fb7cf"
+    },
+    "net7a_f1.npz": {
+      "dataset": "net7a",
+      "fold": 1,
+      "seed": 43,
+      "best_round": 139,
+      "best_val_rmse": 2.304379,
+      "best_val_mae": 1.543609,
+      "bytes": 927907,
+      "sha256": "515362879a617ee19e165f94e67286206cf6da74c7b40db4f823f2762ff5fb5b"
+    },
+    "net7a_f2.npz": {
+      "dataset": "net7a",
+      "fold": 2,
+      "seed": 44,
+      "best_round": 139,
+      "best_val_rmse": 2.285735,
+      "best_val_mae": 1.538418,
+      "bytes": 927910,
+      "sha256": "e4504383dc60a825525f826adf01c3714e9e6141fd83f8efbebb508787b8a2ac"
+    },
+    "net7a_f3.npz": {
+      "dataset": "net7a",
+      "fold": 3,
+      "seed": 45,
+      "best_round": 139,
+      "best_val_rmse": 2.300868,
+      "best_val_mae": 1.543137,
+      "bytes": 927935,
+      "sha256": "5547efa70bc27dc9938723b28ed3add31f022f5d10454fcab3146ccd875edc40"
+    },
+    "net7a_f4.npz": {
+      "dataset": "net7a",
+      "fold": 4,
+      "seed": 46,
+      "best_round": 139,
+      "best_val_rmse": 2.302026,
+      "best_val_mae": 1.542901,
+      "bytes": 928034,
+      "sha256": "89b82b8732f7f07c74ecb44c12de57bcae90cb14513b171dc8cf5f8ba8ca405e"
+    },
+    "yelp_f0.npz": {
+      "dataset": "yelp",
+      "fold": 0,
+      "seed": 42,
+      "best_round": 139,
+      "best_val_rmse": 1.017105,
+      "best_val_mae": 0.792767,
+      "bytes": 2328884,
+      "sha256": "8af7f8ff457a9f880f75f93ff7ec39b26924c632ec64f288761ae970d8d1c716"
+    },
+    "yelp_f1.npz": {
+      "dataset": "yelp",
+      "fold": 1,
+      "seed": 43,
+      "best_round": 139,
+      "best_val_rmse": 1.017114,
+      "best_val_mae": 0.792254,
+      "bytes": 2328727,
+      "sha256": "c0f20ec66720aa4c36410acbf2fb1a986b2146117aecce33fb010ab39212f911"
+    },
+    "yelp_f2.npz": {
+      "dataset": "yelp",
+      "fold": 2,
+      "seed": 44,
+      "best_round": 139,
+      "best_val_rmse": 1.012531,
+      "best_val_mae": 0.791623,
+      "bytes": 2329107,
+      "sha256": "c47a40b393af17814dfc60321fb66581abc314858f2863ca6750a9142d0f190f"
+    },
+    "yelp_f3.npz": {
+      "dataset": "yelp",
+      "fold": 3,
+      "seed": 45,
+      "best_round": 107,
+      "best_val_rmse": 1.015128,
+      "best_val_mae": 0.792042,
+      "bytes": 2329010,
+      "sha256": "b171b55ebd651b7ff0e8ffc85a352b093bc4fbf5fd163253af097d17da9fe691"
+    },
+    "yelp_f4.npz": {
+      "dataset": "yelp",
+      "fold": 4,
+      "seed": 46,
+      "best_round": 139,
+      "best_val_rmse": 1.022133,
+      "best_val_mae": 0.796325,
+      "bytes": 2329021,
+      "sha256": "efbdeba856b4005e9e2203d5b7a24e929375361ac2216283a40341910a2aaa24"
+    }
+  }
+}

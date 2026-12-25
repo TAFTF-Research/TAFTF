@@ -1,0 +1,30 @@
+% Borders (left bottom right top) are set from the measured paint: at least 1 bp stays clear on every side.
+\documentclass[10pt,border={-2.2pt -2.1pt .9pt -1.6pt}]{standalone}\input{figstyle}
+% Nested marks: open square (sign flip) > open triangle (Gaussian) > filled dot (directional). No observation is displaced.
+\pgfplotsset{sg/.style={cSign,mark=square,mark size=3.3pt,mark options={solid,line width=.8pt}},
+ ga/.style={cGauss,mark=triangle,mark size=2.9pt,mark options={solid,line width=.8pt}},
+ ta/.style={ink,mark=*,mark size=1.2pt,mark options={solid}},
+ nod/.style={dash pattern=on 3pt off 1.5pt},flt/.style={}}
+\newcommand{\six}[1]{%
+\addplot[sg,nod] table[x=a,y=signflip_nodef]{data/poison_#1.dat};
+\addplot[ga,nod] table[x=a,y=gauss_nodef]{data/poison_#1.dat};
+\addplot[ta,nod] table[x=a,y=targeted_nodef]{data/poison_#1.dat};
+\addplot[sg,flt] table[x=a,y=signflip_tatca]{data/poison_#1.dat};
+\addplot[ga,flt] table[x=a,y=gauss_tatca]{data/poison_#1.dat};
+\addplot[ta,flt] table[x=a,y=targeted_tatca]{data/poison_#1.dat};}
+\begin{document}\begin{tikzpicture}
+\begin{groupplot}[group style={group size=4 by 1,horizontal sep=13pt,yticklabels at=edge left},scale only axis,width=110pt,height=102pt,ymode=log,ymin=5e-4,ymax=1,xmin=7,xmax=33,
+  xtick={10,20,30},xticklabels={10\%,20\%,30\%},xlabel={Malicious clients},ytick={1e-3,1e-2,1e-1,1}]
+\nextgroupplot[ylabel={RMSE increase},title={(a) Yelp},legend to name=leg,legend columns=5]
+\addlegendimage{sg,only marks}\addlegendentry{Sign flip}
+\addlegendimage{ga,only marks}\addlegendentry{Gaussian}
+\addlegendimage{ta,only marks,mark size=1.6pt}\addlegendentry{Directional\hspace{8pt}}
+\addlegendimage{ink,nod,line width=1pt,mark=none}\addlegendentry{plain averaging}
+\addlegendimage{ink,line width=1pt,mark=none}\addlegendentry{server defense}
+\six{yelp}
+\nextgroupplot[title={(b) CDs}]\six{cds}
+\nextgroupplot[title={(c) Network6a}]\six{net6a}
+\nextgroupplot[title={(d) Network7a}]\six{net7a}
+\end{groupplot}
+\node[anchor=south,inner sep=0pt] at ($(group c2r1.north)!.5!(group c3r1.north)+(0,14pt)$) {\pgfplotslegendfromname{leg}};
+\end{tikzpicture}\end{document}

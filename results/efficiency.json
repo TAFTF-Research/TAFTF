@@ -1,0 +1,103 @@
+{
+ "host": "single_host_cpu",
+ "rounds_bench": 20,
+ "datasets": {
+  "yelp": {
+   "flft_cpp_rho0": {
+    "total_20r_sec": 0.9967,
+    "sec_per_round": 0.0498
+   },
+   "flft_cpp_rho1": {
+    "total_20r_sec": 2.9972,
+    "sec_per_round": 0.1499
+   },
+   "anchorshield_rho0": {
+    "total_20r_sec": 4.5722,
+    "sec_per_round": 0.2286
+   },
+   "anchorshield_rho1_full": {
+    "total_20r_sec": 17.8225,
+    "sec_per_round": 0.8911
+   },
+   "comm_bytes_per_client_round": {
+    "avg_client_edges": 18.15,
+    "flft_rho1_upload_bytes": 6097.6,
+    "anchorshield_rho1_upload_bytes": 5000.8,
+    "upload_reduction_pct": 17.99
+   }
+  },
+  "cds": {
+   "flft_cpp_rho0": {
+    "total_20r_sec": 0.8626,
+    "sec_per_round": 0.0431
+   },
+   "flft_cpp_rho1": {
+    "total_20r_sec": 2.4903,
+    "sec_per_round": 0.1245
+   },
+   "anchorshield_rho0": {
+    "total_20r_sec": 3.2449,
+    "sec_per_round": 0.1622
+   },
+   "anchorshield_rho1_full": {
+    "total_20r_sec": 16.6828,
+    "sec_per_round": 0.8341
+   },
+   "comm_bytes_per_client_round": {
+    "avg_client_edges": 16.63,
+    "flft_rho1_upload_bytes": 5586.2,
+    "anchorshield_rho1_upload_bytes": 4745.1,
+    "upload_reduction_pct": 15.06
+   }
+  },
+  "net6a": {
+   "flft_cpp_rho0": {
+    "total_20r_sec": 0.5858,
+    "sec_per_round": 0.0293
+   },
+   "flft_cpp_rho1": {
+    "total_20r_sec": 1.8168,
+    "sec_per_round": 0.0908
+   },
+   "anchorshield_rho0": {
+    "total_20r_sec": 2.4509,
+    "sec_per_round": 0.1225
+   },
+   "anchorshield_rho1_full": {
+    "total_20r_sec": 11.7221,
+    "sec_per_round": 0.5861
+   },
+   "comm_bytes_per_client_round": {
+    "avg_client_edges": 24.02,
+    "flft_rho1_upload_bytes": 8070.1,
+    "anchorshield_rho1_upload_bytes": 5743.0,
+    "upload_reduction_pct": 28.84
+   }
+  },
+  "net7a": {
+   "flft_cpp_rho0": {
+    "total_20r_sec": 2.9315,
+    "sec_per_round": 0.1466
+   },
+   "flft_cpp_rho1": {
+    "total_20r_sec": 8.6178,
+    "sec_per_round": 0.4309
+   },
+   "anchorshield_rho0": {
+    "total_20r_sec": 11.5049,
+    "sec_per_round": 0.5752
+   },
+   "anchorshield_rho1_full": {
+    "total_20r_sec": 82.741,
+    "sec_per_round": 4.137
+   },
+   "comm_bytes_per_client_round": {
+    "avg_client_edges": 32.29,
+    "flft_rho1_upload_bytes": 10850.3,
+    "anchorshield_rho1_upload_bytes": 10305.2,
+    "upload_reduction_pct": 5.02
+   }
+  }
+ },
+ "java_orig_cds_sec_per_round": 333.4
+}

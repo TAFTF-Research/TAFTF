@@ -1,0 +1,119 @@
+{
+ "yelp": {
+  "files": {
+   "train": {
+    "links": 479652,
+    "sha256": "5d9e5876e764c5fda6105a21eb4d76a3b7006b3c0a501c59df43921b81a01b5c"
+   },
+   "test": {
+    "links": 132253,
+    "sha256": "bd0ff19b8ae1555718d123dd6119c828aa879712453c5ac45d415b221d7023b2"
+   }
+  },
+  "links": 611905,
+  "pairs": 611905,
+  "recurring_pairs": 0,
+  "sources_with_links": 24277,
+  "targets_with_links": 14437,
+  "rows_repeated_within_a_slot": 0,
+  "zero_weight_links": 0,
+  "pairs_by_number_of_slots": {
+   "1": 611905
+  }
+ },
+ "cds": {
+  "files": {
+   "train": {
+    "links": 421770,
+    "sha256": "a08fa1fd40772e7b1fcaeb94391ad2bd405df0b3d3cd6ec2153ae63e6129fb79"
+   },
+   "test": {
+    "links": 117227,
+    "sha256": "dd848569831bc7258bd8cef3d198d73b1725cc928126f24a825a507831e56cd9"
+   }
+  },
+  "links": 538997,
+  "pairs": 536912,
+  "recurring_pairs": 1993,
+  "sources_with_links": 23342,
+  "targets_with_links": 18261,
+  "rows_repeated_within_a_slot": 0,
+  "zero_weight_links": 0,
+  "pairs_by_number_of_slots": {
+   "1": 534919,
+   "2": 1913,
+   "3": 69,
+   "4": 10,
+   "5": 1
+  }
+ },
+ "net6a": {
+  "files": {
+   "train": {
+    "links": 327241,
+    "sha256": "1687a5b377c3369162b99bbf7c00e8f717deb7f6e13381b14850defd09244940"
+   },
+   "test": {
+    "links": 88907,
+    "sha256": "dbfdf781ea42dba937a74915ab97ccb0089e59cfcf49af2598e511299001a818"
+   }
+  },
+  "links": 416148,
+  "pairs": 292050,
+  "recurring_pairs": 71727,
+  "sources_with_links": 12474,
+  "targets_with_links": 17368,
+  "rows_repeated_within_a_slot": 0,
+  "zero_weight_links": 194467,
+  "pairs_by_number_of_slots": {
+   "1": 220323,
+   "2": 47127,
+   "3": 11842,
+   "4": 5024,
+   "5": 2986,
+   "6": 2217,
+   "7": 2531
+  }
+ },
+ "net7a": {
+  "files": {
+   "train": {
+    "links": 1640000,
+    "sha256": "0ab97bc6e4a012cf1bd3a5ff355cfcff446b3672b58d1c6c4867b7283581de23"
+   },
+   "test": {
+    "links": 433902,
+    "sha256": "2f7ca3267ffe4444c05e1270eb9c6dd6dc2b0a40421871fd7ea73b7707be060d"
+   }
+  },
+  "links": 2073902,
+  "pairs": 740061,
+  "recurring_pairs": 395507,
+  "sources_with_links": 46240,
+  "targets_with_links": 5699,
+  "rows_repeated_within_a_slot": 0,
+  "zero_weight_links": 0,
+  "pairs_by_number_of_slots": {
+   "1": 344554,
+   "2": 135466,
+   "3": 79674,
+   "4": 54093,
+   "5": 36839,
+   "6": 25012,
+   "7": 17104,
+   "8": 11426,
+   "9": 8013,
+   "10": 5465,
+   "11": 4056,
+   "12": 3093,
+   "13": 2522,
+   "14": 2185,
+   "15": 1855,
+   "16": 1697,
+   "17": 1530,
+   "18": 1590,
+   "19": 1603,
+   "20": 2284
+  }
+ }
+}

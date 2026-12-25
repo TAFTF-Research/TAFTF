@@ -1,0 +1,19 @@
+% Borders (left bottom right top) are set from the measured paint: at least 1 bp stays clear on every side.
+\documentclass[10pt,border={-2.3pt -2.1pt .6pt -2.2pt}]{standalone}\input{figstyle}
+% Shaded: AnchorShield-FT has the higher error; folds in that region are filled. The bar of the fold average lies behind the
+% folds. The style spread widens the stored fold offsets for display only (4.7 pt between folds); order and y values are unchanged.
+\pgfplotsset{/pgfplots/table/spread/.style={x expr={round(\thisrow{x})+2*(\thisrow{x}-round(\thisrow{x}))}}}
+\newcommand{\pair}[1]{\path[fill=black!7] (axis cs:.5,0) rectangle (axis cs:4.5,2.2);
+\draw[ink,line width=.6pt] (axis cs:.5,0) -- (axis cs:4.5,0);
+\addplot[only marks,mark=-,mark size=12pt,ink,line width=1pt] table[x=x,y=pct]{data/pair_#1_mean.dat};
+\foreach \a/\b/\c in {0.6/1.4/cYelp,1.6/2.4/cCDs,2.6/3.4/cNsix!80!black,3.6/4.4/cNsev}{\edef\one{
+ \noexpand\addplot[only marks,mark=*,\c,mark size=1.55pt,line width=.8pt,mark options={fill=white},restrict x to domain=\a:\b,restrict y to domain=-9:0] table[spread,y=pct]{data/pair_#1.dat};
+ \noexpand\addplot[only marks,mark=*,\c,mark size=1.55pt,line width=.8pt,restrict x to domain=\a:\b,restrict y to domain=0:9] table[spread,y=pct]{data/pair_#1.dat};}\one}}
+\begin{document}\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=18pt},scale only axis,width=106pt,height=84pt,xmin=.5,xmax=4.5,xmajorgrids=false,
+  xtick={1,2,3,4},xticklabels={Yelp,CDs,Net6a,Net7a},ymin=-1.5,ymax=2.2,ytick={-1,0,1,2},unbounded coords=discard]
+\nextgroupplot[title={(a) RMSE change (\%)}]\pair{rmse}
+\node[anchor=north,inner sep=1pt] at (axis cs:2.5,2.05) {FLFT$^\dagger$ more accurate};
+\node[anchor=south west,inner sep=1pt] at (axis cs:.6,-1.45) {ours more accurate};
+\nextgroupplot[title={(b) MAE change (\%)}]\pair{mae}
+\end{groupplot}\end{tikzpicture}\end{document}

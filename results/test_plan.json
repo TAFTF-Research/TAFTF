@@ -1,0 +1,112 @@
+{
+  "preregistration_version": "Paper1_AnchorShieldFT_Gate3_v1",
+  "universal_hyperparams": {
+    "rank": 20,
+    "rounds": 140,
+    "seed": 42,
+    "patience": 68,
+    "anchor": 1,
+    "anova": 1,
+    "eb_ridge": 1,
+    "use_ema": 1,
+    "cover_mode": 2,
+    "byz_def": 2,
+    "clamp_pred": 0,
+    "local_steps": 2,
+    "audit_mia": 1,
+    "audit_dlg": 1,
+    "loss_mode": 1,
+    "huber_d": 1.8,
+    "harm_period": 32,
+    "avg_start": 12,
+    "lr_u": 0.06,
+    "lr_s": 0.08,
+    "lr_t": 0.03,
+    "lr_b": 0.09,
+    "mom": 0.3,
+    "lr_decay": 0.995,
+    "prior_b": 5.0,
+    "prior_f": 3.0,
+    "deg_norm": 1,
+    "c_f": 0.18,
+    "reg_gamma": 0.75,
+    "lam_t": 0.05,
+    "gamma_t": 0.02,
+    "imp_w": 0.0,
+    "init_std": 0.18,
+    "rho": 1.0,
+    "pop_alpha": 1.0,
+    "ar_phi": 0.9,
+    "dp_sigma": 0.22,
+    "trim_clean": 0.0,
+    "trim_max": 0.38,
+    "trust_thr": 3.8,
+    "trust_kappa": 1.5,
+    "byz_type": "none",
+    "byz_frac": 0.0,
+    "byz_scale": 5.0,
+    "centralized": 0
+  },
+  "flft_table3_hyperparams": {
+    "yelp": {
+      "eta": 0.001,
+      "lam": 0.1,
+      "lam_b": 0.001,
+      "rounds": 200
+    },
+    "cds": {
+      "eta": 0.001,
+      "lam": 0.1,
+      "lam_b": 0.001,
+      "rounds": 200
+    },
+    "net6a": {
+      "eta": 0.0003,
+      "lam": 0.5,
+      "lam_b": 0.01,
+      "rounds": 200
+    },
+    "net7a": {
+      "eta": 0.0001,
+      "lam": 0.1,
+      "lam_b": 0.01,
+      "rounds": 200
+    }
+  },
+  "fed_baselines_hyperparams": {
+    "yelp": {
+      "lr": 0.04,
+      "lam": 0.05,
+      "lamb": 0.02,
+      "rounds": 120
+    },
+    "cds": {
+      "lr": 0.04,
+      "lam": 0.05,
+      "lamb": 0.02,
+      "rounds": 120
+    },
+    "net6a": {
+      "lr": 0.03,
+      "lam": 0.05,
+      "lamb": 0.02,
+      "rounds": 120
+    },
+    "net7a": {
+      "lr": 0.03,
+      "lam": 0.05,
+      "lamb": 0.02,
+      "rounds": 120
+    }
+  },
+  "sha256": {
+    "src_anchorshield_ft": "1357e0ed7288eb7801c0ff59380a8c5d3edaee5c593b9ae1112455a5e88776b3",
+    "bin_anchorshield_ft_v8": "d1addd0e8a42268c2473e7fa9dd10eb30cf8e763e755e8e93b306d10d01f675f",
+    "src_flft_baseline": "bea646b80c1e50aedd55577a418e77589a82616728d405477f4824b4107643a0",
+    "bin_flft_baseline_opt": "bfc65f5de956652a5aac372c4d95475b82712da71bd441290a302f225a7db945",
+    "src_fed_baselines": "9eaaceb0d3eef8792f68722e21496b39e30f13e4867ddf06ab57aac97ae6003c",
+    "bin_fed_baselines": "327a38f4406c58a2314f4fd097608060958131f9266b8ebf77d9702452820a95",
+    "splits_manifest": "278768ea6c06f6e2dfdab3df1baa6333326f8dee30e35029e275a715a24c8140"
+  },
+  "total_jobs": 748
+}

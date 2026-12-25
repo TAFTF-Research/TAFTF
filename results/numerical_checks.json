@@ -1,0 +1,81 @@
+{
+ "theorem_1_2_origin_hessian": {
+  "lam_0.05": {
+   "cp_lambda_min": 0.1,
+   "cp_strict_local_min": true,
+   "anchor_lambda_min": -0.5969066856042206,
+   "anchor_strict_saddle": true,
+   "anchor_n_neg_eigs": 20
+  },
+  "lam_0.2": {
+   "cp_lambda_min": 0.4,
+   "cp_strict_local_min": true,
+   "anchor_lambda_min": -0.2969066856042206,
+   "anchor_strict_saddle": true,
+   "anchor_n_neg_eigs": 20
+  },
+  "lam_0.5": {
+   "cp_lambda_min": 1.0,
+   "cp_strict_local_min": true,
+   "anchor_lambda_min": 0.3030933143957794,
+   "anchor_strict_saddle": false,
+   "anchor_n_neg_eigs": 0
+  }
+ },
+ "theorem_3a_harmonic_exactness": {
+  "P_16": {
+   "ks_stat_vs_N01": 0.000921,
+   "ks_pvalue": 0.7895,
+   "max_abs_period_sum_L2": 8.43769498715119e-15,
+   "max_abs_period_sum_Huber": 7.327471962526033e-15,
+   "lag1_autocorr_emp": 0.922293,
+   "lag1_autocorr_theory": 0.92388
+  },
+  "P_24": {
+   "ks_stat_vs_N01": 0.001357,
+   "ks_pvalue": 0.3154,
+   "max_abs_period_sum_L2": 1.1546319456101628e-14,
+   "max_abs_period_sum_Huber": 1.0658141036401503e-14,
+   "lag1_autocorr_emp": 0.964784,
+   "lag1_autocorr_theory": 0.965926
+  },
+  "P_32": {
+   "ks_stat_vs_N01": 0.001155,
+   "ks_pvalue": 0.5166,
+   "max_abs_period_sum_L2": 1.4210854715202004e-14,
+   "max_abs_period_sum_Huber": 1.2434497875801753e-14,
+   "lag1_autocorr_emp": 0.979905,
+   "lag1_autocorr_theory": 0.980785
+  },
+  "P_48": {
+   "ks_stat_vs_N01": 0.002068,
+   "ks_pvalue": 0.0277,
+   "max_abs_period_sum_L2": 2.786659791809143e-14,
+   "max_abs_period_sum_Huber": 1.942890293094024e-14,
+   "lag1_autocorr_emp": 0.991571,
+   "lag1_autocorr_theory": 0.991445
+  }
+ },
+ "theorem_4_tatca_quarantine": {
+  "alpha_10pct": {
+   "honest_FP_rate": 0.0,
+   "byzantine_TP_rate": 0.9783,
+   "tail_item_residual_poison_prob": 0.00217
+  },
+  "alpha_20pct": {
+   "honest_FP_rate": 0.0,
+   "byzantine_TP_rate": 0.83135,
+   "tail_item_residual_poison_prob": 0.03373
+  },
+  "alpha_30pct": {
+   "honest_FP_rate": 0.0,
+   "byzantine_TP_rate": 0.1562,
+   "tail_item_residual_poison_prob": 0.25314
+  },
+  "alpha_40pct": {
+   "honest_FP_rate": 0.0,
+   "byzantine_TP_rate": 0.0,
+   "tail_item_residual_poison_prob": 0.4
+  }
+ }
+}
