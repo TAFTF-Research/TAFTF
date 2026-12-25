@@ -1,10 +1,8 @@
-# TAFTF
+# TAFTF: Time-Anchored Federated Tensor Factorization With Decoys and Poisoning Defense
 
-**Time-Anchored Federated Tensor Factorization with Decoys**
+TAFTF predicts link weights in dynamic directed networks. It centers time factors at one and keeps each client's upload support fixed across rounds. Decoy residuals sum to zero over a period. To limit poisoning, the server screens clients on dense time slots and caps and trims updates to sparse targets.
 
-TAFTF learns weights in a sparse source × target × time tensor. The model centers time factors at one, fixes the support of each client's uploads, and scores clients on time slots before aggregating sparse target updates.
-
-This repository includes the original C++17 engines, analysis and plotting scripts, aggregate results, and 20 validation-selected **server checkpoints** for four networks and five folds. The manuscript and archived code use the earlier name **AnchorShield-FT**. Identifiers such as `main_anchorshield` are unchanged so that the code, split checksums and experiment records can be compared directly.
+This repository includes the C++17 engines, analysis and plotting scripts, aggregate results, and 20 validation-selected **server checkpoints** for four networks and five folds. The [reproduction guide](REPRODUCIBILITY.md) maps the archived filenames and run identifiers to TAFTF.
 
 ## Quick start
 

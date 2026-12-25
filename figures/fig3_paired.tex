@@ -1,6 +1,6 @@
 % Borders (left bottom right top) are set from the measured paint: at least 1 bp stays clear on every side.
 \documentclass[10pt,border={-2.3pt -2.1pt .6pt -2.2pt}]{standalone}\input{figstyle}
-% Shaded: AnchorShield-FT has the higher error; folds in that region are filled. The bar of the fold average lies behind the
+% Shaded: TAFTF has the higher error; folds in that region are filled. The bar of the fold average lies behind the
 % folds. The style spread widens the stored fold offsets for display only (4.7 pt between folds); order and y values are unchanged.
 \pgfplotsset{/pgfplots/table/spread/.style={x expr={round(\thisrow{x})+2*(\thisrow{x}-round(\thisrow{x}))}}}
 \newcommand{\pair}[1]{\path[fill=black!7] (axis cs:.5,0) rectangle (axis cs:4.5,2.2);

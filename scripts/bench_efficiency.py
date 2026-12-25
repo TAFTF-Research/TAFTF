@@ -55,7 +55,7 @@ for ds, m in DS_META.items():
         dt = time.perf_counter() - t0
         entry[k] = {"total_20r_sec": round(dt, 4), "sec_per_round": round(dt / 20.0, 4)}
     # Analytical estimate, not a measurement. Bytes/client/round (float32 = 4 bytes; FLFT uploads (1+rho)*|Lambda_i|*(R+1) for S,b + (1+rho)*|Lambda_i|*(R+1) for T,c;
-    # AnchorShield aggregates temporal grads per active time slice K_i <= |K| -> O(|Lambda_i|*(R+1) + |K_i|*(3R+1)))
+    # TAFTF aggregates temporal grads per active time slice K_i <= |K| -> O(|Lambda_i|*(R+1) + |K_i|*(3R+1)))
     avg_deg = m["edges_tr"] / m["I"]
     R = 20
     # Up + Down bytes (float32)

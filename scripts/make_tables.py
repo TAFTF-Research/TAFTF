@@ -16,7 +16,7 @@ pm = lambda m, s: f"{m:.4f}" + SD(s)
 fed = [("main_fedmf", "Static MF"), ("main_dp_flft", "CP + Gaussian noise"),
        ("main_fedrecpp", "Zero-residual filling"),
        ("main_flft_med", "FLFT-style, median"), ("main_flft_cwtm", "FLFT-style, trimmed mean"),
-       ("main_flft", "FLFT$^\\dagger$"), (MA, "AnchorShield-FT")]
+       ("main_flft", "FLFT$^\\dagger$"), (MA, "TAFTF")]
 best = {}
 for d in DS:
     for k in M:

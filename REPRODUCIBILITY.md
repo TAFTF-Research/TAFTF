@@ -1,6 +1,8 @@
 # Reproducing TAFTF results
 
-The archived engine uses the original identifier `AnchorShield-FT`. Run identifiers and source files retain that spelling so the source checksums and archived records remain verifiable. The [release overview](README.md) describes the shared checkpoints.
+These instructions accompany [TAFTF: Time-Anchored Federated Tensor Factorization With Decoys and Poisoning Defense](README.md).
+
+The TAFTF engine is stored in `engines/anchorshield_ft.cpp`. The run identifier `main_anchorshield` selects the 20 clean TAFTF runs in `results/runs.csv`. The archived filenames and identifiers preserve the link between the source checksums, run records, and [shared checkpoints](checkpoints/manifest.json).
 
 ## Contents
 - `engines/anchorshield_ft.cpp`: protocol, ablation switches, poisoning attacks, and leakage audits.
@@ -53,7 +55,7 @@ The engine sources are byte-identical to those executed; their SHA-256 values ar
 Paths C to E are optional. The paper's tables and figures follow from path A alone.
 
 ### A. Archive only
-Run from the repository root. The first three commands are self-contained. The three manuscript comparisons additionally require the matching manuscript sources in a directory named `MS`. The manuscript is distributed separately.
+Run from the repository root. The first three commands are self-contained. The three optional manuscript comparisons require the matching unflattened TAFTF sources in `MS/` (`main.tex`, `supplement.tex`, and `tables/` including `facts.json`). The manuscript sources are distributed separately.
 ```sh
 python3 scripts/make_tables.py tables                       # table bodies; compare with MS/tables
 python3 scripts/make_figdata.py                             # figures/data/*.dat

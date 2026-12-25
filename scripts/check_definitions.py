@@ -47,7 +47,7 @@ minus = lambda a, b: None if a is None or b is None else a - b
 
 # prediction error: held-out folds, mean and standard deviation (n - 1) over the five folds
 ms = lambda d, r, k: f"{avg(d, r, k, ALL):.4f}|" + f"{sdev(d, r, k, ALL):.4f}"[1:]
-fed = [("Static MF", "main_fedmf"), ("CP + Gaussian noise", "main_dp_flft"), ("Zero-residual filling", "main_fedrecpp"), ("FLFT-style, median", "main_flft_med"), ("FLFT-style, trimmed mean", "main_flft_cwtm"), ("FLFT$^\\dagger$", "main_flft"), ("AnchorShield-FT", OUR)]
+fed = [("Static MF", "main_fedmf"), ("CP + Gaussian noise", "main_dp_flft"), ("Zero-residual filling", "main_fedrecpp"), ("FLFT-style, median", "main_flft_med"), ("FLFT-style, trimmed mean", "main_flft_cwtm"), ("FLFT$^\\dagger$", "main_flft"), ("TAFTF", OUR)]
 expect("accuracy_rerun", [(l, [ms(d, r, k) for _, d in NET for k in (RM, MA)]) for l, r in fed]); expect("accuracy_central", [("Pooled, no noise or filter", [ms(d, "main_centralized", k) for _, d in NET for k in (RM, MA)])])
 expect("s_perfold", [(" / ".join(x for x in (n if i == 0 else "", l) if x), [f"{one(d, f, r, k):.4f}" for k in (RM, MA) for f in ALL]) for n, d in NET for i, (l, r) in enumerate((("FLFT$^\\dagger$", "main_flft"), ("Ours", OUR), ("Pooled", "main_centralized")))])
 expect("s_mdstdr", [(n, [y for k in (RM, MA) for a, b in [(abs(avg(d, OUR, k, ALL) - avg(d, "main_centralized", k, ALL)), sdev(d, OUR, k, ALL) + sdev(d, "main_centralized", k, ALL))] for y in (f"{a:.4f}", f"{b:.4f}", "yes" if a < b else "no")]) for n, d in NET])
